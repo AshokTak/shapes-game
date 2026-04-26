@@ -282,9 +282,9 @@ function finishLevel() {
   speak(`This is a ${def.colorName} ${def.name}.`);
   buildLevelBar();
   if (completed.size >= SHAPES.length) {
-    setTimeout(showFinishOverlay, 3500);
+    setTimeout(showFinishOverlay, 5000);
   } else {
-    setTimeout(() => loadLevel(levelIdx + 1), 3500);
+    setTimeout(() => loadLevel(levelIdx + 1), 5000);
   }
 }
 
