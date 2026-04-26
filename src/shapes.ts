@@ -32,18 +32,17 @@ function star(cx: number, cy: number, R: number, r: number, points = 5): Point[]
 }
 
 function heart(): Point[] {
-  // Heart traced as one closed loop, starting at top dip.
   const pts: Point[] = [];
+  // start at top center dip
   pts.push(p(0.50, 0.30));
-  // left lobe (semicircle around (0.30, 0.30) r=0.20)
+  // left lobe: arc around (0.30, 0.30) r=0.20, from right side over the top to left side
   pts.push(...arc(0.30, 0.30, 0.20, 0.20, 0, -Math.PI, 18));
-  // down to bottom point
-  pts.push(p(0.10, 0.45), p(0.20, 0.60), p(0.50, 0.88));
-  // up via right
-  pts.push(p(0.80, 0.60), p(0.90, 0.45));
-  // right lobe (semicircle around (0.70, 0.30) r=0.20) going around top
-  pts.push(...arc(0.70, 0.30, 0.20, 0.20, Math.PI, 0, 18));
-  pts.push(p(0.50, 0.30));
+  // smooth dive down to bottom point
+  pts.push(p(0.12, 0.45), p(0.32, 0.68), p(0.50, 0.88));
+  // back up the right side
+  pts.push(p(0.68, 0.68), p(0.88, 0.45), p(0.90, 0.30));
+  // right lobe: arc around (0.70, 0.30) r=0.20, from right over the top to left (closes at center dip)
+  pts.push(...arc(0.70, 0.30, 0.20, 0.20, 0, -Math.PI, 18));
   return pts;
 }
 
@@ -90,8 +89,8 @@ export const SHAPES: ShapeDef[] = [
     strokes: [{ closed: true, points: heart() }],
   },
   {
-    name: "Diamond", emoji: "💎", colorName: "Cyan",
-    fill: "#1ee6c8", outline: "#14a892",
+    name: "Diamond", emoji: "🟫", colorName: "Brown",
+    fill: "#a0522d", outline: "#6b3412",
     strokes: [{ closed: true, points: [
       p(0.50, 0.12), p(0.86, 0.50), p(0.50, 0.88), p(0.14, 0.50), p(0.50, 0.12),
     ]}],
